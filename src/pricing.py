@@ -5,7 +5,7 @@ This module contains functions for price formatting and currency conversion.
 """
 
 
-def format_price(price: float) -> int:
+def format_price(price: float) -> round:
     """
     Format a price by rounding it to the nearest whole number.
     
@@ -23,7 +23,7 @@ def format_price(price: float) -> int:
     """
     # BUG: This truncates instead of rounding!
     # int(19.99) = 19, but we want 20
-    return int(price)
+    return round(price)
 
 
 def convert_currency(amount: float, exchange_rate: float) -> float:
@@ -45,4 +45,4 @@ def convert_currency(amount: float, exchange_rate: float) -> float:
     """
     # TODO: Implement this function!
     # Hint: It's a simple multiplication
-    pass
+    return amount * exchange_rate
