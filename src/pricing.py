@@ -23,7 +23,7 @@ def format_price(price: float) -> int:
     """
     # BUG: This truncates instead of rounding!
     # int(19.99) = 19, but we want 20
-    return int(price)
+    return round(price)
 
 
 def convert_currency(amount: float, exchange_rate: float) -> float:
@@ -35,7 +35,7 @@ def convert_currency(amount: float, exchange_rate: float) -> float:
         exchange_rate: The exchange rate to apply
     
     Returns:
-        The converted amount
+        amount * exchange_rate
     
     Example:
         >>> convert_currency(100, 0.85)  # USD to EUR
